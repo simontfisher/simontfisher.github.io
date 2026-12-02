@@ -14,3 +14,5 @@ listing:
   categories: true
   sort: "date desc"
 ---
+
+A collection of quantitative and computational projects compiled throughout my education thus far, spanning clinical biostatistics, spatial epidemiology, and global health research.

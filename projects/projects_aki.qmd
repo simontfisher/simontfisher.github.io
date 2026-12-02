@@ -1,16 +1,18 @@
 ---
 title: "Identifying Treatment Heterogeneity and Subgroups in Acute Kidney Injury Alert Effectiveness"
-description: "Yale School of Public Health"
+description: "Materials from my biostatistics internship with Yale School of Public Health applying causal inference methods to the ELAIA-1 kidney trial."
 date: "2026-07-24"
 categories: [R, Clinical Research, Biostatistics]
-image: ../images/inla_mesh_plot.png
+image: ../images/aki_yale.jpeg
 ---
 
 ### Overview
 
-Acute kidney injury (AKI) affects \~15% of hospital patients but goes widely undocumented due to its lack of clear symptoms. As part of a collaborative research internship between Yale School of Public Health and Yale School of Medicine's [ELAIA-1](https://pubmed.ncbi.nlm.nih.gov/33461986/) clinical trial, I applied causal inference methods to investigate potential heterogenous treatment effects associated with a medical alert used to prompt AKI treatment and reduce AKI morbidity and mortality. We focused on examining temporal variance and hospital subgroups using `Bayesian Additive Regression Trees` and `Classification and Regression Trees`.
+Acute kidney injury (AKI) affects \~15% of hospital patients but goes widely undocumented due to its lack of clear symptoms. As part of a collaborative research internship between Yale School of Public Health and Yale School of Medicine's [ELAIA-1](https://pubmed.ncbi.nlm.nih.gov/33461986/) clinical trial, I applied causal inference methods to investigate potential heterogenous treatment effects associated with a medical alert used to prompt AKI treatment and reduce AKI morbidity and mortality. We focused on examining temporal variance and hospital subgroups using Bayesian Additive Regression Trees and Classification and Regression Trees.
 
-**Objective:** can causal inference methods identify treatment effect heterogeneity and build on established hospital-level differences established by the original ELAIA-1 trial?
+::: {.callout-note appearance="simple"}
+**Objective:** Use causal inference methods to identify treatment effect heterogeneity and build on established hospital-level differences established by the original ELAIA-1 trial.
+:::
 
 <br>
 
@@ -18,30 +20,38 @@ Acute kidney injury (AKI) affects \~15% of hospital patients but goes widely und
 
 - We defined the **Average Treatment Effect** of alerts as $\mathbb{E}[Y_i(1)-Y_i(0)]$ and the **Conditional Average Treatment Effect** for patient $i$ as $\tau(x)=\mathbb{E}[Y_i(1)-Y_i(0)|X=x_i]$.
 
-- We focused specifically on CATE of alerts on death, AKI progression, and dialysis within 14 days of the alert.
+- We focused specifically on the CATE of alerts on death, AKI progression, and dialysis within 14 days of the alert.
 
-- Applied models primarily included `Bayesian Additive Regression Trees` with an S-learner meta-algorithm and `Classification and Regression Trees`.
+- Applied models primarily included Bayesian Additive Regression Trees with an S-learner meta-algorithm and Classification and Regression Trees.
 
 <br>
 
 ### Results & Future Directions
 
-...
+<iframe src="../images/yalebdsy_causalaki.pdf" width="100%" height="600px" style="border:none;">
 
-- The AKI alert did not significant impact patient outcomes, although causal methods did identify potential temporal and hospital-based treatment effects.
+</iframe>
 
-- Identified patient subgroups are not clinically actionable.
+The AKI alert **did not significantly** impact patient outcomes, although causal methods did identify **potential temporal** and **hospital-based** treatment effects.
 
-- Further analysis could explore alerts tailored to specific causes for AKI and physician compliance for kidney treatment.
+- Patients in the alert group survived slightly **more often** and underwent dialysis **quicker** and **more often** than those in the control group.
 
-  - These analyses were built on through the ELAIA-2 and KAT trials, which applied further causal methods focused on specific AKI treatment actions.
+- Patients in the alert group survived **less often** in non-teaching hospitals, with these results **diverging over trial time**.
 
-  - ELAIA-2 examined alerts to reduce the usage of nephrotoxic medications while KAT focused on similar methods to enhance interdisciplinary precision AKI treatment.
+Identified patient subgroups are not clinically actionable.
+
+- **Hospital type** and **time of enrollment** were the **main tree splits** in subgroup trees for death and AKI progression.
+
+- Positive per-patient CATEs between hospital types indicate **model effectiveness** in predicting **harm** for alerts in non-teaching hospitals.
+
+Further analysis could explore alerts tailored to specific causes for AKI and physician noncompliance for kidney treatment.
+
+- These analyses were built on through the **ELAIA-2** and **KAT** trials, which applied further causal methods focused on specific AKI treatment actions.
+
+- ELAIA-2 examined alerts to reduce the **usage of nephrotoxic medications** while KAT focused on similar methods to enhance **interdisciplinary precision AKI treatment**.
 
 <br>
 
-### Poster
+### Packages Used
 
-<iframe src="../images/yalebdsy_causalaki.pdf" width="100%" height="3456" style="border:none;">
-
-</iframe>
+- `tidyverse`, `BayesIV`, `dbart`, `rpart`

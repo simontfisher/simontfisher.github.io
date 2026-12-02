@@ -1,19 +1,65 @@
 ---
 title: "Antimalarial Safety in Ghanaian Pregnant Women"
-description: "[description]."
+description: "A machine learning project exploring various methods to examine the safety of antimalarial dosing due to anemia risk."
 date: "2026-04-19"
 categories: [R, Global Health, Biostatistics]
-# image: ../images/inla_mesh_plot.png
+image: ../images/antimalarials_cover.jpg
 ---
 
 ### Overview
 
-...
+Globally, the disorder **glucose-6-phosphate dehydrogenase** (G6PD) **deficiency** increases the risk of **hemolytic anemia** in patients using **antimalarials**. In a country like Ghana, with 15-25% prevalence of G6PD and a high burden of malaria, assessing **antimalarial safety** based on patient demographics can be critical to avoiding the development of life-threatening conditions like hemolytic anemia. Using multiple **machine learning models** and data from a [Ghanaian cohort study](https://pubmed.ncbi.nlm.nih.gov/26327623/), I examined the use of **classification methods** for informing anemia **diagnosis** and antimalarial **dosing**.
+
+::: {.callout-note appearance="simple"}
+**Objective:** Predict hemolytic anemia in pregnant women using G6PD diagnosis, use of the antimalarial sulphadoxine-pyremethamine (SP), anemia symptoms, and demographic factors as key variables.
+:::
 
 <br>
 
 ### Methods
 
+- Data was preprocessed using K-Nearest Neighbors **imputation**, removal of near-zero variance predictors, and the Synthetic-Minority Over-sampling Technique to handle **imbalanced classes**.
+
+- A **boosted model** was assessed to account for the large number of binary variables selected, and both **linear** and **radial support vector machine** models were additionally used to account for data sparseness.
+
+- Model fit was examined using the **ROC score**, and metrics like the kappa and F-1 scores were avoided due to inflated sensitivity levels prior to the use of the SMOTE method.
+
 <br>
 
-### Results
+### Results & Future Directions
+
+At baseline, **few variables** had distinct differences between patients considered anemic or non-anemia. **Notable variables** included G6PD deficiency, hemoglobin levels, age, and gestational age.
+
+<br>
+
+![](/images/antimalarial_graph.png)
+
+<br>
+
+No model performed perfectly, results that **align** with the relationship between G6PD diagnosis and hemolytic anemia development outlined in the original literature. Although SP use in pregnant women with G6PD increasing the risk of developing anemia, the study population had a significant **minority** of patients with **both G6PD** and **anemia**, **limiting** the ability of statistical models in identifying relationships.
+
+<br>
+
+![](/images/antimalarial_metrics.png)
+
+<br>
+
+The boosted model and linear SVM had similar results, but the **boosted model** is the most appropriate model for this research question despite having a slightly lower AUC score on the test data. The consequences of hemolytic anemia in pregnant women in a limited-resource area are **severe**, so models would want to prioritize a **higher sensitivity score**. False positives would be less of a significant issue than false negatives for anemia diagnosis.
+
+<br>
+
+| Model         | Mean ROC | Mean Sensitivity | Mean Specificity | AUC   |
+|---------------|----------|------------------|------------------|-------|
+| Boosted Model | 0.685    | 0.812            | 0.4              | 0.62  |
+| Linear SVM    | 0.672    | 0.652            | 0.61             | 0.699 |
+| Radial SVM    | 0.662    | 0.788            | 0.443            | 0.621 |
+
+<br>
+
+Ultimately, machine learning can be an **effective** tool in predicting hemolysis but its use in this specific case was impacted by **multiple confounding risk factors** like malaria exposure and sickle cell, along with **class imbalance** in the underlying data. The **sensitivity and specificity trade off** becomes difficult given the medical risks of missing a case of hemolysis in pregnant women and the wastage of medical resources in a false positive case. Improving **testing for G6PD** could improve the **data coverage** necessary to apply further machine learning techniques to improve **diagnostics** and **antimalarial dispensing**.
+
+<br>
+
+### Packages Used
+
+- `tidyverse`, `caret`, `pROC`, `haven`, `ada`, `MLmetrics`, `VIM`, `ggplot2`

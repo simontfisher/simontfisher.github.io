@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-11-17">
-<meta name="description" content="Geostatistical modeling to explore the migration and immunization interplay.">
+<meta name="description" content="An excerpt of my Bachelor of Philosophy thesis; applying geostatistical modeling to generate fine-scale estimates of pediatric vaccine coverage in Cambodia.">
 
 <title>Spatial Vaccine Coverage Estimation – Simon T. Fisher</title>
 <style>
@@ -148,7 +148,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Geostatistical modeling to explore the migration and immunization interplay.
+    An excerpt of my Bachelor of Philosophy thesis; applying geostatistical modeling to generate fine-scale estimates of pediatric vaccine coverage in Cambodia.
   </div>
 </div>
 
@@ -260,7 +260,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/simontfisher\.github\.io\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

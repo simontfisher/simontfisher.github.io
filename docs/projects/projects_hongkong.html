@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2025-12-01">
-<meta name="description" content="[description].">
+<meta name="description" content="An independent research website created through my geospatial data internship with the University of Pittsburgh World History Center.">
 
-<title>Outbreak Development in Historical Hong Kong – Simon T. Fisher</title>
+<title>Spatial Outbreaks, Urban Growth, and Public Development in Colonial Hong Kong – Simon T. Fisher</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -127,7 +127,6 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
   </ul>
 </nav>
@@ -137,7 +136,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Outbreak Development in Historical Hong Kong</h1>
+<h1 class="title">Spatial Outbreaks, Urban Growth, and Public Development in Colonial Hong Kong</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Global Health</div>
     <div class="quarto-category">Spatial Analysis</div>
@@ -146,7 +145,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    [description].
+    An independent research website created through my geospatial data internship with the University of Pittsburgh World History Center.
   </div>
 </div>
 
@@ -171,15 +170,25 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level3">
 <h3 class="anchored" data-anchor-id="overview">Overview</h3>
-<p>…</p>
-<p><br></p>
-</section>
-<section id="methods" class="level3">
-<h3 class="anchored" data-anchor-id="methods">Methods</h3>
+<p>As part of a geospatial data internship with the University of Pittsburgh World History Center, I led an independent research project to spatially explore the intertwined histories between infectious disease and urban development in colonial Hong Kong. Using ArcGIS, I leveraged historical data sources and census records to map population growth, urban demographic shifts, and the impacts of these trends on the 1968 influenza outbreak and respective growth of live animal markets.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Objective:</strong> Use geospatial methods to track and understand the relationship between urban growth, the epidemiology of the 1968 influenza pandemic, and the development of public live animal markets in Hong Kong under British colonial rule.</p>
+</div>
+</div>
+</div>
 <p><br></p>
 </section>
 <section id="results" class="level3">
 <h3 class="anchored" data-anchor-id="results">Results</h3>
+<p><img src="../images/hongkong_storymap.png" class="img-fluid"></p>
+<div class="text-center">
+<p><a href="https://storymaps.arcgis.com/stories/7522f73d164d4ee284366619c3868f7d" class="btn btn-primary" target="_blank">Open Interactive ArcGIS StoryMap</a></p>
+</div>
 
 
 </section>
@@ -258,7 +267,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/simontfisher\.github\.io\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

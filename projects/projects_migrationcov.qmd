@@ -1,9 +1,9 @@
 ---
 title: "Migration as an Immunization Predictor"
-description: "[description]."
+description: "An excerpt of my Bachelor of Philosophy thesis; assessing the use of a novel  migration covariate in spatial modeling of pediatric vaccination coverage."
 date: "2026-11-17"
 categories: [R, Global Health, Biostatistics, Spatial Analysis]
-# image: ../images/inla_mesh_plot.png
+image: ../images/migrationcov_cover.jpeg
 ---
 
 ### Overview

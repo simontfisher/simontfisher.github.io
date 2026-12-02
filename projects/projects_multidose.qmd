@@ -1,9 +1,9 @@
 ---
 title: "Assessing Multidose Vaccine Dropout"
-description: "[description]."
+description: "An excerpt of my Bachelor of Philosophy thesis; investigating vaccine dropout among migrant and non-migrant children in Cambodia."
 date: "2026-11-17"
 categories: [R, Global Health, Biostatistics, Spatial Analysis]
-# image: ../images/inla_mesh_plot.png
+image: ../images/multidose_cover.jpeg
 ---
 
 ### Overview

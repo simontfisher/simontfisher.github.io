@@ -1,19 +1,25 @@
 ---
-title: "Outbreak Development in Historical Hong Kong"
-description: "[description]."
+title: "Spatial Outbreaks, Urban Growth, and Public Development in Colonial Hong Kong"
+description: "An independent research website created through my geospatial data internship with the University of Pittsburgh World History Center."
 date: "2025-12-01"
 categories: [Global Health, Spatial Analysis]
-# image: ../images/inla_mesh_plot.png
+image: ../images/hongkong_cover.jpg
 ---
 
 ### Overview
 
-...
+As part of a geospatial data internship with the University of Pittsburgh World History Center, I led an independent research project to spatially explore the intertwined histories between infectious disease and urban development in colonial Hong Kong. Using ArcGIS, I leveraged historical data sources and census records to map population growth, urban demographic shifts, and the impacts of these trends on the 1968 influenza outbreak and respective growth of live animal markets.
 
-<br>
-
-### Methods
+::: {.callout-note appearance="simple"}
+**Objective:** Use geospatial methods to track and understand the relationship between urban growth, the epidemiology of the 1968 influenza pandemic, and the development of public live animal markets in Hong Kong under British colonial rule.
+:::
 
 <br>
 
 ### Results
+
+![](/images/hongkong_storymap.png)
+
+::: text-center
+[Open Interactive ArcGIS StoryMap](https://storymaps.arcgis.com/stories/7522f73d164d4ee284366619c3868f7d){.btn .btn-primary target="_blank"}
+:::

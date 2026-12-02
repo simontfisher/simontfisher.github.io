@@ -1,9 +1,9 @@
 ---
 title: "Spatial Vaccine Coverage Estimation"
-description: "Geostatistical modeling to explore the migration and immunization interplay."
+description: "An excerpt of my Bachelor of Philosophy thesis; applying geostatistical modeling to generate fine-scale estimates of pediatric vaccine coverage in Cambodia."
 date: "2026-11-17"
 categories: [R, Global Health, Biostatistics, Spatial Analysis]
-image: ../images/inla_mesh_plot.png
+image: ../images/spatialvax_cover.jpeg
 ---
 
 ### Overview

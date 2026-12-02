@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-07-24">
-<meta name="description" content="[description].">
+<meta name="description" content="Materials from my biostatistics internship with Yale School of Public Health applying causal inference methods to the ELAIA-1 kidney trial.">
 
-<title>Causal Methods for Acute Kidney Injury – Simon T. Fisher</title>
+<title>Identifying Treatment Heterogeneity and Subgroups in Acute Kidney Injury Alert Effectiveness – Simon T. Fisher</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -77,6 +77,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -128,7 +157,8 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#results-future-directions" id="toc-results-future-directions" class="nav-link" data-scroll-target="#results-future-directions">Results &amp; Future Directions</a></li>
+  <li><a href="#packages-used" id="toc-packages-used" class="nav-link" data-scroll-target="#packages-used">Packages Used</a></li>
   </ul>
 </nav>
     </div>
@@ -137,16 +167,17 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Causal Methods for Acute Kidney Injury</h1>
+<h1 class="title">Identifying Treatment Heterogeneity and Subgroups in Acute Kidney Injury Alert Effectiveness</h1>
   <div class="quarto-categories">
     <div class="quarto-category">R</div>
+    <div class="quarto-category">Clinical Research</div>
     <div class="quarto-category">Biostatistics</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    [description].
+    Materials from my biostatistics internship with Yale School of Public Health applying causal inference methods to the ELAIA-1 kidney trial.
   </div>
 </div>
 
@@ -171,17 +202,54 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level3">
 <h3 class="anchored" data-anchor-id="overview">Overview</h3>
-<p>…</p>
+<p>Acute kidney injury (AKI) affects ~15% of hospital patients but goes widely undocumented due to its lack of clear symptoms. As part of a collaborative research internship between Yale School of Public Health and Yale School of Medicine’s <a href="https://pubmed.ncbi.nlm.nih.gov/33461986/">ELAIA-1</a> clinical trial, I applied causal inference methods to investigate potential heterogenous treatment effects associated with a medical alert used to prompt AKI treatment and reduce AKI morbidity and mortality. We focused on examining temporal variance and hospital subgroups using Bayesian Additive Regression Trees and Classification and Regression Trees.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Objective:</strong> Use causal inference methods to identify treatment effect heterogeneity and build on established hospital-level differences established by the original ELAIA-1 trial.</p>
+</div>
+</div>
+</div>
 <p><br></p>
 </section>
 <section id="methods" class="level3">
 <h3 class="anchored" data-anchor-id="methods">Methods</h3>
+<ul>
+<li><p>We defined the <strong>Average Treatment Effect</strong> of alerts as <span class="math inline">\(\mathbb{E}[Y_i(1)-Y_i(0)]\)</span> and the <strong>Conditional Average Treatment Effect</strong> for patient <span class="math inline">\(i\)</span> as <span class="math inline">\(\tau(x)=\mathbb{E}[Y_i(1)-Y_i(0)|X=x_i]\)</span>.</p></li>
+<li><p>We focused specifically on the CATE of alerts on death, AKI progression, and dialysis within 14 days of the alert.</p></li>
+<li><p>Applied models primarily included Bayesian Additive Regression Trees with an S-learner meta-algorithm and Classification and Regression Trees.</p></li>
+</ul>
 <p><br></p>
 </section>
-<section id="results" class="level3">
-<h3 class="anchored" data-anchor-id="results">Results</h3>
-<iframe src="../images/yalebdsy_causalaki.pdf" width="100%" height="900" style="border:none;">
+<section id="results-future-directions" class="level3">
+<h3 class="anchored" data-anchor-id="results-future-directions">Results &amp; Future Directions</h3>
+<iframe src="../images/yalebdsy_causalaki.pdf" width="100%" height="600px" style="border:none;">
 </iframe>
+<p>The AKI alert <strong>did not significantly</strong> impact patient outcomes, although causal methods did identify <strong>potential temporal</strong> and <strong>hospital-based</strong> treatment effects.</p>
+<ul>
+<li><p>Patients in the alert group survived slightly <strong>more often</strong> and underwent dialysis <strong>quicker</strong> and <strong>more often</strong> than those in the control group.</p></li>
+<li><p>Patients in the alert group survived <strong>less often</strong> in non-teaching hospitals, with these results <strong>diverging over trial time</strong>.</p></li>
+</ul>
+<p>Identified patient subgroups are not clinically actionable.</p>
+<ul>
+<li><p><strong>Hospital type</strong> and <strong>time of enrollment</strong> were the <strong>main tree splits</strong> in subgroup trees for death and AKI progression.</p></li>
+<li><p>Positive per-patient CATEs between hospital types indicate <strong>model effectiveness</strong> in predicting <strong>harm</strong> for alerts in non-teaching hospitals.</p></li>
+</ul>
+<p>Further analysis could explore alerts tailored to specific causes for AKI and physician noncompliance for kidney treatment.</p>
+<ul>
+<li><p>These analyses were built on through the <strong>ELAIA-2</strong> and <strong>KAT</strong> trials, which applied further causal methods focused on specific AKI treatment actions.</p></li>
+<li><p>ELAIA-2 examined alerts to reduce the <strong>usage of nephrotoxic medications</strong> while KAT focused on similar methods to enhance <strong>interdisciplinary precision AKI treatment</strong>.</p></li>
+</ul>
+<p><br></p>
+</section>
+<section id="packages-used" class="level3">
+<h3 class="anchored" data-anchor-id="packages-used">Packages Used</h3>
+<ul>
+<li><code>tidyverse</code>, <code>BayesIV</code>, <code>dbart</code>, <code>rpart</code></li>
+</ul>
 
 
 </section>
