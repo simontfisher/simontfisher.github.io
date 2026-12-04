@@ -2,6 +2,7 @@
   {
     "listing": "/projects.html",
     "items": [
+      "/projects/projects_traveltime.html",
       "/projects/projects_spatialvax.html",
       "/projects/projects_multidose.html",
       "/projects/projects_migrationcov.html",
