@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-04-19">
-<meta name="description" content="[description].">
+<meta name="description" content="A machine learning project exploring various methods to examine the safety of antimalarial dosing due to anemia risk.">
 
 <title>Antimalarial Safety in Ghanaian Pregnant Women – Simon T. Fisher</title>
 <style>
@@ -128,7 +128,8 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#results-future-directions" id="toc-results-future-directions" class="nav-link" data-scroll-target="#results-future-directions">Results &amp; Future Directions</a></li>
+  <li><a href="#packages-used" id="toc-packages-used" class="nav-link" data-scroll-target="#packages-used">Packages Used</a></li>
   </ul>
 </nav>
     </div>
@@ -147,7 +148,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    [description].
+    A machine learning project exploring various methods to examine the safety of antimalarial dosing due to anemia risk.
   </div>
 </div>
 
@@ -172,15 +173,90 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level3">
 <h3 class="anchored" data-anchor-id="overview">Overview</h3>
-<p>…</p>
+<p>Globally, the disorder <strong>glucose-6-phosphate dehydrogenase</strong> (G6PD) <strong>deficiency</strong> increases the risk of <strong>hemolytic anemia</strong> in patients using <strong>antimalarials</strong>. In a country like Ghana, with 15-25% prevalence of G6PD and a high burden of malaria, assessing <strong>antimalarial safety</strong> based on patient demographics can be critical to avoiding the development of life-threatening conditions like hemolytic anemia. Using multiple <strong>machine learning models</strong> and data from a <a href="https://pubmed.ncbi.nlm.nih.gov/26327623/">Ghanaian cohort study</a>, I examined the use of <strong>classification methods</strong> for informing anemia <strong>diagnosis</strong> and antimalarial <strong>dosing</strong>.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Objective:</strong> Predict hemolytic anemia in pregnant women using G6PD diagnosis, use of the antimalarial sulphadoxine-pyremethamine (SP), anemia symptoms, and demographic factors as key variables.</p>
+</div>
+</div>
+</div>
 <p><br></p>
 </section>
 <section id="methods" class="level3">
 <h3 class="anchored" data-anchor-id="methods">Methods</h3>
+<ul>
+<li><p>Data was preprocessed using K-Nearest Neighbors <strong>imputation</strong>, removal of near-zero variance predictors, and the Synthetic-Minority Over-sampling Technique to handle <strong>imbalanced classes</strong>.</p></li>
+<li><p>A <strong>boosted model</strong> was assessed to account for the large number of binary variables selected, and both <strong>linear</strong> and <strong>radial support vector machine</strong> models were additionally used to account for data sparseness.</p></li>
+<li><p>Model fit was examined using the <strong>ROC score</strong>, and metrics like the kappa and F-1 scores were avoided due to inflated sensitivity levels prior to the use of the SMOTE method.</p></li>
+</ul>
 <p><br></p>
 </section>
-<section id="results" class="level3">
-<h3 class="anchored" data-anchor-id="results">Results</h3>
+<section id="results-future-directions" class="level3">
+<h3 class="anchored" data-anchor-id="results-future-directions">Results &amp; Future Directions</h3>
+<p>At baseline, <strong>few variables</strong> had distinct differences between patients considered anemic or non-anemia. <strong>Notable variables</strong> included G6PD deficiency, hemoglobin levels, age, and gestational age.</p>
+<p><br></p>
+<p><img src="../images/antimalarial_graph.png" class="img-fluid"></p>
+<p><br></p>
+<p>No model performed perfectly, results that <strong>align</strong> with the relationship between G6PD diagnosis and hemolytic anemia development outlined in the original literature. Although SP use in pregnant women with G6PD increasing the risk of developing anemia, the study population had a significant <strong>minority</strong> of patients with <strong>both G6PD</strong> and <strong>anemia</strong>, <strong>limiting</strong> the ability of statistical models in identifying relationships.</p>
+<p><br></p>
+<p><img src="../images/antimalarial_metrics.png" class="img-fluid"></p>
+<p><br></p>
+<p>The boosted model and linear SVM had similar results, but the <strong>boosted model</strong> is the most appropriate model for this research question despite having a slightly lower AUC score on the test data. The consequences of hemolytic anemia in pregnant women in a limited-resource area are <strong>severe</strong>, so models would want to prioritize a <strong>higher sensitivity score</strong>. False positives would be less of a significant issue than false negatives for anemia diagnosis.</p>
+<p><br></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 14%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Mean ROC</th>
+<th>Mean Sensitivity</th>
+<th>Mean Specificity</th>
+<th>AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Boosted Model</td>
+<td>0.685</td>
+<td>0.812</td>
+<td>0.4</td>
+<td>0.62</td>
+</tr>
+<tr class="even">
+<td>Linear SVM</td>
+<td>0.672</td>
+<td>0.652</td>
+<td>0.61</td>
+<td>0.699</td>
+</tr>
+<tr class="odd">
+<td>Radial SVM</td>
+<td>0.662</td>
+<td>0.788</td>
+<td>0.443</td>
+<td>0.621</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p>Ultimately, machine learning can be an <strong>effective</strong> tool in predicting hemolysis but its use in this specific case was impacted by <strong>multiple confounding risk factors</strong> like malaria exposure and sickle cell, along with <strong>class imbalance</strong> in the underlying data. The <strong>sensitivity and specificity trade off</strong> becomes difficult given the medical risks of missing a case of hemolysis in pregnant women and the wastage of medical resources in a false positive case. Improving <strong>testing for G6PD</strong> could improve the <strong>data coverage</strong> necessary to apply further machine learning techniques to improve <strong>diagnostics</strong> and <strong>antimalarial dispensing</strong>.</p>
+<p><br></p>
+</section>
+<section id="packages-used" class="level3">
+<h3 class="anchored" data-anchor-id="packages-used">Packages Used</h3>
+<ul>
+<li><code>tidyverse</code>, <code>caret</code>, <code>pROC</code>, <code>haven</code>, <code>ada</code>, <code>MLmetrics</code>, <code>VIM</code>, <code>ggplot2</code></li>
+</ul>
 
 
 </section>

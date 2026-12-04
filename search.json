@@ -18,26 +18,12 @@
     "href": "projects/projects_antimalarials.html",
     "title": "Antimalarial Safety in Ghanaian Pregnant Women",
     "section": "",
-    "text": "Overview\n…\n\n\n\nMethods\n\n\n\nResults"
+    "text": "Overview\nGlobally, the disorder glucose-6-phosphate dehydrogenase (G6PD) deficiency increases the risk of hemolytic anemia in patients using antimalarials. In a country like Ghana, with 15-25% prevalence of G6PD and a high burden of malaria, assessing antimalarial safety based on patient demographics can be critical to avoiding the development of life-threatening conditions like hemolytic anemia. Using multiple machine learning models and data from a Ghanaian cohort study, I examined the use of classification methods for informing anemia diagnosis and antimalarial dosing.\n\n\n\n\n\n\nObjective: Predict hemolytic anemia in pregnant women using G6PD diagnosis, use of the antimalarial sulphadoxine-pyremethamine (SP), anemia symptoms, and demographic factors as key variables.\n\n\n\n\n\n\nMethods\n\nData was preprocessed using K-Nearest Neighbors imputation, removal of near-zero variance predictors, and the Synthetic-Minority Over-sampling Technique to handle imbalanced classes.\nA boosted model was assessed to account for the large number of binary variables selected, and both linear and radial support vector machine models were additionally used to account for data sparseness.\nModel fit was examined using the ROC score, and metrics like the kappa and F-1 scores were avoided due to inflated sensitivity levels prior to the use of the SMOTE method.\n\n\n\n\nResults & Future Directions\nAt baseline, few variables had distinct differences between patients considered anemic or non-anemia. Notable variables included G6PD deficiency, hemoglobin levels, age, and gestational age.\n\n\n\nNo model performed perfectly, results that align with the relationship between G6PD diagnosis and hemolytic anemia development outlined in the original literature. Although SP use in pregnant women with G6PD increasing the risk of developing anemia, the study population had a significant minority of patients with both G6PD and anemia, limiting the ability of statistical models in identifying relationships.\n\n\n\nThe boosted model and linear SVM had similar results, but the boosted model is the most appropriate model for this research question despite having a slightly lower AUC score on the test data. The consequences of hemolytic anemia in pregnant women in a limited-resource area are severe, so models would want to prioritize a higher sensitivity score. False positives would be less of a significant issue than false negatives for anemia diagnosis.\n\n\n\n\n\n\n\n\n\n\n\nModel\nMean ROC\nMean Sensitivity\nMean Specificity\nAUC\n\n\n\n\nBoosted Model\n0.685\n0.812\n0.4\n0.62\n\n\nLinear SVM\n0.672\n0.652\n0.61\n0.699\n\n\nRadial SVM\n0.662\n0.788\n0.443\n0.621\n\n\n\n\nUltimately, machine learning can be an effective tool in predicting hemolysis but its use in this specific case was impacted by multiple confounding risk factors like malaria exposure and sickle cell, along with class imbalance in the underlying data. The sensitivity and specificity trade off becomes difficult given the medical risks of missing a case of hemolysis in pregnant women and the wastage of medical resources in a false positive case. Improving testing for G6PD could improve the data coverage necessary to apply further machine learning techniques to improve diagnostics and antimalarial dispensing.\n\n\n\nPackages Used\n\ntidyverse, caret, pROC, haven, ada, MLmetrics, VIM, ggplot2"
   },
   {
-    "objectID": "projects/project_aki.html",
-    "href": "projects/project_aki.html",
-    "title": "Causal Methods for Acute Kidney Injury",
-    "section": "",
-    "text": "Overview\n…\n\n\n\nMethods\n\n\n\nResults"
-  },
-  {
-    "objectID": "projects/projects_aki.html",
-    "href": "projects/projects_aki.html",
-    "title": "Causal Methods for Acute Kidney Injury",
-    "section": "",
-    "text": "Overview\n…\n\n\n\nMethods\n\n\n\nResults"
-  },
-  {
-    "objectID": "projects/projects_hongkong.html",
-    "href": "projects/projects_hongkong.html",
-    "title": "Outbreak Development in Historical Hong Kong",
+    "objectID": "projects/projects_multidose.html",
+    "href": "projects/projects_multidose.html",
+    "title": "Assessing Multidose Vaccine Dropout",
     "section": "",
     "text": "Overview\n…\n\n\n\nMethods\n\n\n\nResults"
   },
@@ -49,11 +35,18 @@
     "text": "Overview\n…\n\n\n\nMethods\n\n\n\nResults"
   },
   {
-    "objectID": "projects/projects_multidose.html",
-    "href": "projects/projects_multidose.html",
-    "title": "Assessing Multidose Vaccine Dropout",
+    "objectID": "projects/projects_hongkong.html",
+    "href": "projects/projects_hongkong.html",
+    "title": "Spatial Outbreaks, Urban Growth, and Public Development in Colonial Hong Kong",
     "section": "",
-    "text": "Overview\n…\n\n\n\nMethods\n\n\n\nResults"
+    "text": "Overview\nAs part of a geospatial data internship with the University of Pittsburgh World History Center, I led an independent research project to spatially explore the intertwined histories between infectious disease and urban development in colonial Hong Kong. Using ArcGIS, I leveraged historical data sources and census records to map population growth, urban demographic shifts, and the impacts of these trends on the 1968 influenza outbreak and respective growth of live animal markets.\n\n\n\n\n\n\nObjective: Use geospatial methods to track and understand the relationship between urban growth, the epidemiology of the 1968 influenza pandemic, and the development of public live animal markets in Hong Kong under British colonial rule.\n\n\n\n\n\n\nResults\n\n\nOpen Interactive ArcGIS StoryMap"
+  },
+  {
+    "objectID": "projects/projects_aki.html",
+    "href": "projects/projects_aki.html",
+    "title": "Identifying Treatment Heterogeneity and Subgroups in Acute Kidney Injury Alert Effectiveness",
+    "section": "",
+    "text": "Overview\nAcute kidney injury (AKI) affects ~15% of hospital patients but goes widely undocumented due to its lack of clear symptoms. As part of a collaborative research internship between Yale School of Public Health and Yale School of Medicine’s ELAIA-1 clinical trial, I applied causal inference methods to investigate potential heterogenous treatment effects associated with a medical alert used to prompt AKI treatment and reduce AKI morbidity and mortality. We focused on examining temporal variance and hospital subgroups using Bayesian Additive Regression Trees and Classification and Regression Trees.\n\n\n\n\n\n\nObjective: Use causal inference methods to identify treatment effect heterogeneity and build on established hospital-level differences established by the original ELAIA-1 trial.\n\n\n\n\n\n\nMethods\n\nWe defined the Average Treatment Effect of alerts as \\(\\mathbb{E}[Y_i(1)-Y_i(0)]\\) and the Conditional Average Treatment Effect for patient \\(i\\) as \\(\\tau(x)=\\mathbb{E}[Y_i(1)-Y_i(0)|X=x_i]\\).\nWe focused specifically on the CATE of alerts on death, AKI progression, and dialysis within 14 days of the alert.\nApplied models primarily included Bayesian Additive Regression Trees with an S-learner meta-algorithm and Classification and Regression Trees.\n\n\n\n\nResults & Future Directions\n\n\nThe AKI alert did not significantly impact patient outcomes, although causal methods did identify potential temporal and hospital-based treatment effects.\n\nPatients in the alert group survived slightly more often and underwent dialysis quicker and more often than those in the control group.\nPatients in the alert group survived less often in non-teaching hospitals, with these results diverging over trial time.\n\nIdentified patient subgroups are not clinically actionable.\n\nHospital type and time of enrollment were the main tree splits in subgroup trees for death and AKI progression.\nPositive per-patient CATEs between hospital types indicate model effectiveness in predicting harm for alerts in non-teaching hospitals.\n\nFurther analysis could explore alerts tailored to specific causes for AKI and physician noncompliance for kidney treatment.\n\nThese analyses were built on through the ELAIA-2 and KAT trials, which applied further causal methods focused on specific AKI treatment actions.\nELAIA-2 examined alerts to reduce the usage of nephrotoxic medications while KAT focused on similar methods to enhance interdisciplinary precision AKI treatment.\n\n\n\n\nPackages Used\n\ntidyverse, BayesIV, dbart, rpart"
   },
   {
     "objectID": "projects/projects_migrationcov.html",
@@ -67,7 +60,7 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "Spatial Vaccine Coverage Estimation\n\n\n\nR\n\nGlobal Health\n\nBiostatistics\n\nSpatial Analysis\n\n\n\nGeostatistical modeling to explore the migration and immunization interplay.\n\n\n\n\n\n\nNov 17, 2026\n\n\n\n\n\n\n\n\n\n\n\nAssessing Multidose Vaccine Dropout\n\n\n\nR\n\nGlobal Health\n\nBiostatistics\n\nSpatial Analysis\n\n\n\n[description].\n\n\n\n\n\n\nNov 17, 2026\n\n\n\n\n\n\n\n\n\n\n\nMigration as an Immunization Predictor\n\n\n\nR\n\nGlobal Health\n\nBiostatistics\n\nSpatial Analysis\n\n\n\n[description].\n\n\n\n\n\n\nNov 17, 2026\n\n\n\n\n\n\n\n\n\n\n\nCausal Methods for Acute Kidney Injury\n\n\n\nR\n\nBiostatistics\n\n\n\n[description].\n\n\n\n\n\n\nJul 24, 2026\n\n\n\n\n\n\n\n\n\n\n\nCausal Methods for Acute Kidney Injury\n\n\n\nR\n\nBiostatistics\n\n\n\n[description].\n\n\n\n\n\n\nJul 24, 2026\n\n\n\n\n\n\n\n\n\n\n\nAntimalarial Safety in Ghanaian Pregnant Women\n\n\n\nR\n\nGlobal Health\n\nBiostatistics\n\n\n\n[description].\n\n\n\n\n\n\nApr 19, 2026\n\n\n\n\n\n\n\n\n\n\n\nOutbreak Development in Historical Hong Kong\n\n\n\nGlobal Health\n\nSpatial Analysis\n\n\n\n[description].\n\n\n\n\n\n\nDec 1, 2025\n\n\n\n\n\n\nNo matching items"
+    "text": "A collection of quantitative and computational projects compiled throughout my education thus far, spanning clinical biostatistics, spatial epidemiology, and global health research.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSpatial Vaccine Coverage Estimation\n\n\n\nR\n\nGlobal Health\n\nBiostatistics\n\nSpatial Analysis\n\n\n\nAn excerpt of my Bachelor of Philosophy thesis; applying geostatistical modeling to generate fine-scale estimates of pediatric vaccine coverage in Cambodia.\n\n\n\n\n\n\nNov 17, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nAssessing Multidose Vaccine Dropout\n\n\n\nR\n\nGlobal Health\n\nBiostatistics\n\nSpatial Analysis\n\n\n\nAn excerpt of my Bachelor of Philosophy thesis; investigating vaccine dropout among migrant and non-migrant children in Cambodia.\n\n\n\n\n\n\nNov 17, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nMigration as an Immunization Predictor\n\n\n\nR\n\nGlobal Health\n\nBiostatistics\n\nSpatial Analysis\n\n\n\nAn excerpt of my Bachelor of Philosophy thesis; assessing the use of a novel migration covariate in spatial modeling of pediatric vaccination coverage.\n\n\n\n\n\n\nNov 17, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nIdentifying Treatment Heterogeneity and Subgroups in Acute Kidney Injury Alert Effectiveness\n\n\n\nR\n\nClinical Research\n\nBiostatistics\n\n\n\nMaterials from my biostatistics internship with Yale School of Public Health applying causal inference methods to the ELAIA-1 kidney trial.\n\n\n\n\n\n\nJul 24, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nAntimalarial Safety in Ghanaian Pregnant Women\n\n\n\nR\n\nGlobal Health\n\nBiostatistics\n\n\n\nA machine learning project exploring various methods to examine the safety of antimalarial dosing due to anemia risk.\n\n\n\n\n\n\nApr 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nSpatial Outbreaks, Urban Growth, and Public Development in Colonial Hong Kong\n\n\n\nGlobal Health\n\nSpatial Analysis\n\n\n\nAn independent research website created through my geospatial data internship with the University of Pittsburgh World History Center.\n\n\n\n\n\n\nDec 1, 2025\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
