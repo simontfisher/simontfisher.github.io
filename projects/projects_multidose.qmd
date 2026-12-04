@@ -1,25 +1,9 @@
 ---
-title: "Assessing Multidose Vaccine Dropout"
+title: "Assessing Multidose Vaccine Dropout in Cambodia"
 description: "An excerpt of my Bachelor of Philosophy thesis; investigating vaccine dropout among migrant and non-migrant children in Cambodia."
 date: "2026-11-17"
 categories: [R, Global Health, Biostatistics, Spatial Analysis]
 image: ../images/multidose_cover.jpeg
 ---
 
-### Overview
-
-The relationship between immunization and migration has
-
-::: {.callout-note appearance="simple"}
-**Objective:** Assess vaccine dropout for multidose immunization series among migrant and non-migrant children in Cambodia while examining spatial model fitting ability.
-:::
-
-<br>
-
-### Methods
-
-<br>
-
-### Results
-
-- `tidyverse`, `ggplot2`, `terra`, `leaflet`, `geoR`, `INLA`, `fmesher`
+### Under Construction 🚧

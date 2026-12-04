@@ -173,7 +173,17 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level3">
 <h3 class="anchored" data-anchor-id="overview">Overview</h3>
-<p>…</p>
+<p>The relationship between immunization and migration has</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Objective:</strong> Assess vaccine dropout for multidose immunization series among migrant and non-migrant children in Cambodia while examining spatial model fitting ability.</p>
+</div>
+</div>
+</div>
 <p><br></p>
 </section>
 <section id="methods" class="level3">
@@ -182,6 +192,9 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="results" class="level3">
 <h3 class="anchored" data-anchor-id="results">Results</h3>
+<ul>
+<li><code>tidyverse</code>, <code>ggplot2</code>, <code>terra</code>, <code>leaflet</code>, <code>geoR</code>, <code>INLA</code>, <code>fmesher</code></li>
+</ul>
 
 
 </section>
@@ -260,7 +273,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/simontfisher\.github\.io\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

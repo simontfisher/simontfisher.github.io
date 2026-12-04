@@ -6,18 +6,4 @@ categories: [R, Global Health, Biostatistics, Spatial Analysis]
 image: ../images/migrationcov_cover.jpeg
 ---
 
-### Overview
-
-...
-
-<br>
-
-### Methods
-
-<br>
-
-### Results
-
-- Tables
-
-- Migration map
+### Under Construction 🚧

@@ -28,6 +28,10 @@ Acute kidney injury (AKI) affects \~15% of hospital patients but goes widely und
 
 ### Results & Future Directions
 
+![](/images/aki_poster.jpg)
+
+<br>
+
 The AKI alert **did not significantly** impact patient outcomes, although causal methods did identify **potential temporal** and **hospital-based** treatment effects.
 
 - Patients in the alert group survived slightly **more often** and underwent dialysis **quicker** and **more often** than those in the control group.
@@ -50,4 +54,4 @@ Further analysis could explore alerts tailored to specific causes for AKI and ph
 
 ### Packages Used
 
-- `tidyverse`, `BayesIV`, `dbart`, `rpart`
+- `tidyverse`, `BayesIV`, `dbarts`, `rpart`

@@ -36,12 +36,28 @@ $$V=V_f \times e^{-3.5 | (S+0.05)}$$
 
 **Tobler's formula:** $V$ is the corrected speed (km/h), $V_f$ is the walking speed on a flat surface, and $S$ is the slope (hundredth of percent).
 
+I included 142 hospitals, 312 clinics or independent doctors, and 667 pharmacists in my analysis; dental offices were excluded.
+
 <br>
 
 ### Results
 
-Health facility map
+![](/images/traveltime_hf.jpg)
 
-Travel time map
+<br>
+
+The baseline health facilities data highlighted notable rural-urban disparities within Cambodian health care coverage. Health facilities were clustered around the capital Phnom Penh along with Siem Reap, and limited access in the southwest and far northeastern regions of the country. Hospitals were primarily concentrated around these two large cities, with clinics, independent doctors, and pharmacies filling coverage gaps around Tonlé Sap and across southeast Cambodia. Rural areas in the southwest and far northeast exhibited limited healthcare access, especially regarding hospitals. Health posts were not explicitly included in the dataset and make up a substantial portion of coverage in these rural areas, which may explain the low presence of health facilities.
+
+<br>
+
+![](/images/traveltime_time.jpg)
+
+<br>
+
+Scattered health facility data impacted the estimated travel times to health facilities, with pockets in northeastern and southwestern Cambodia where time is not modeled and is assumed to be over 120 minutes to the nearest facility. Applying AccessMod methods highlighted continuous access and coverage around major cities in Cambodia, but additionally identified data coverage gaps critical to improving spatial modeling efforts. The use of volunteer-reported data through the HDX portal may have impacted the accuracy of travel time modeling, with urban areas identifying more health facilities. The health facility data additionally does not specifically report if locations are public health facilities or health posts, so the number of facilities is likely underestimated. Despite data limitations, travel time emerged as a consistently statistically significant predictor in geospatial modeling.
+
+<br>
+
+### Packages Used
 
 - `terra`, `dplyr`, `geodata`, `inAccessMod`

@@ -8,7 +8,11 @@ image: ../images/spatialvax_cover.jpeg
 
 ### Overview
 
-Acute kidney injury (AKI) affects \~15% of hospital patients but goes widely undocumented due to its lack of clear symptoms. As part of a collaborative research internship between Yale School of Public Health and Yale School of Medicine's [ELAIA-1](https://pubmed.ncbi.nlm.nih.gov/33461986/) clinical trial, I applied causal inference methods to investigate potential heterogenous treatment effects associated with a medical alert used to prompt AKI treatment and reduce AKI morbidity and mortality. We focused on examining temporal variance and hospital subgroups using Bayesian Additive Regression Trees and Classification and Regression Trees.
+Estimates of global vaccination levels highlight 21st century progress towards improving universal coverage, but these national metrics mask subnational gaps in access and coverage. These access disparities are associated with both geographic healthcare divides between rural and urban areas and the internal migration process, as populations of primarily young women travel from rural towns to densely populated communities around city outskirts.
+
+Spatial modeling can be used to generate fine-scale immunization coverage estimates to improve program planning and vaccine rollout to underserved communities. Both these divides and migration have been noted as key drivers in limiting vaccine access, especially for children, but methods have not integrated migration as a spatial predictor to understand its relationship with coverage.
+
+Throughout my thesis research, I built Bayesian geostatistical models to estimate immunization coverage in Cambodia, which exhibits the patterns necessary to explore the interplay between migration and vaccination access.
 
 ::: {.callout-note appearance="simple"}
 **Objective:** Apply spatial modeling methods to predict fine-scale vaccination coverage estimates among children aged 12-35 months in Cambodia.
@@ -16,8 +20,102 @@ Acute kidney injury (AKI) affects \~15% of hospital patients but goes widely und
 
 <br>
 
-### Methods
+### Data Sources
+
+- National survey data was obtained from the most recent geolocated Cambodian Demographic Health Survey (2021-2022). After filtering out children who were not in the defined age range of 12-35 months, deceased, or had unknown migration status, 3,142 children were analyzed across 688 clusters.
+
+- Covariates included in model building consisted of environmental covariates and two additional variables of interest. A covariate selection procedure applied to a list of 2020 geospatial cluster variables identified elevation, temperature, and vegetation as statistically significant predictors of full vaccination coverage with threshold p \< 0.05.
+
+  - Elevation data was sourced from the R `geodata` package.
+
+  - Temperature data was pulled from WorldPop.
+
+  - Enhanced vegetation index data was pulled from the NASA-MODIS project.
+
+  - Travel time to health facilities was estimated using the World Health Organization's AccessMod software (described in my sub-project ["Modeling Travel Time to Health Facilities in Cambodia"](projects_traveltime.qmd)).
+
+  - Recent migration was estimated using the same spatial modeling approach as vaccine coverage with a reduced covariate list (described in my sub-project ["Migration as an Immunization Predictor"](projects_migrationcov.qmd)).
+
+- Proportion estimates of children aged 12-35 months modeled with the same Bayesian methods were used to construct population count maps, which provided counts of undervaccinated children at a district level.
 
 <br>
 
+### Vaccination Schedules
+
+In 2025, Cambodia utilized an immunization schedule including birth doses for BCG and HepB, three doses for the pentavalent vaccine, PCV, OPV, and MR, followed by sole doses for IPV, JE, and HPV.
+
+![](/images/spatialvax_schedule.png)
+
+My analysis used 2022 data and appropriately used a 2021 immunization schedule. A child was uniquely classified as fully vaccinated according to both a basic antigens and national schedule standard:
+
+- **Basic Antigens:** received one dose of BCG, three doses of either OPV/IPV, three doses of a DPT-containing vaccine, and one dose of MR between 12-35 months.
+
+- **National Schedule:** received one dose of BCG, HepB at birth, and IPV, along with all three doses of OPV, DPT-HepB-Hib, and PCV. The first MR dose is required for children aged 12-35 months while two doses are required for those aged 24-35 months.
+
+<br>
+
+### Statistical Methodology
+
+Hierarchical Bayesian geostatistical models were applied to model the proportion of unvaccinated children ages 12-35 months across Cambodia. The same modeling strategy was used to model population size, recent migration, and vaccine coverage, with the latter broken down by dosing schedule and antigen.
+
+Each outcome was modeled assuming a binomial distribution where the number of positive results $Y_i$ out of $N_i$ people sampled is conditional on the true probability $P(x_i)$ at location $x_i, i=1,...,n:$
+
+$$Y_i|P(x_i)\sim Binomial(N_i, P(x_i))$$
+
+The logistic model used for ultimately predicting coverage included all covariates of interest and a spatial random effect that accounts for the spatial correlation between clusters. This spatial random effect is assumed to follow a Gaussian process with mean 0 and a Matérn covariance function.
+
+This spatial field was approximated using the Stochastic Partial Differential Equation (SPDE) approach and the construction of a fine triangulated spatial mesh. This mesh was used to project data to the locations where predictions were required, including locations unsampled in the DHS survey.
+
+$$logit(P(x_i))=\beta_0+\beta_1x_1+...+\beta_kx_k+S(x_i)$$
+
+Penalized complexity priors were specified for the spatial scale and standard deviation to handle the Bayesian component, favoring smaller spatial variation and larger spatial ranges unless the data supported a more complex structure. Posterior distributions were used to obtain predictions for each outcome.
+
+<br>
+
+### Model Checking
+
+Model fit assessment was primarily done using weighted Pearson correlations between observed and predicted proportions and conditional predictive ordinates (CPO). Pearson correlations were weighted by cluster size to reduce the influence of small clusters on inflating cluster-level proportions.
+
+The CPO is a leave-one-out measure of fit, defined as the posterior probability of each observation given the model fitted to all other observations, excluding the data point of interest. Better fit models will prevent larger values at the cluster level.
+
+$$CPO_i=\pi(y_i|y_{-i})$$
+
 ### Results
+
+![](/images/spatialvax_full.png)
+
+<br>
+
+Across the modeled estimates for basic antigens and the national schedule, clear rural-urban disparities emerge. When examining proportions, rural areas in light green and yellow emerge as the areas of greatest risk for having undervaccinated populations. This is likely tied to limited health service access in these parts of the country.
+
+However, these are not the only at-risk communities in Cambodia. When examining counts, population sparsity in Cambodia constructs a more unique and actionable insight: communities with the most undervaccinated children are instead around cities due to uneven population density across the country. Vaccine delivery may be viewed with a triaging approach, with urban communities receiving services first due to the larger size of the populations at risk.
+
+These patterns hold consistent across both schedules, although underimmunization proportions are significantly higher when applying the national schedule standard.
+
+<br>
+
+![](/images/spatialvax_bd.png)
+
+<br>
+
+The same patterns re-emerge when examining birth doses, although the proportions and communities undervaccinated are noticeably smaller. Though estimated coverage proportions for BCG and birth HepB doses identified areas of concern around northeast and southwest Cambodia, accounting for population sparseness better captures under vaccination in these areas.
+
+Count estimates for BCG and birth HepB doses were lowest and the most spatially invariant, with no distinct coverage divides between urban and rural regions. This is indicative of effective birth dose administration across the country, likely due to the high national rate of facility-based child delivery at 96.5% in 2021 and wide provision of vaccines as part of post-natal healthcare.
+
+Similar rural-urban disparities were observed across the multidose immunization series for DPT-HepB-Hib, OPV, and PCV. An examination of results and assessment of model fit is described in detail in my other project, "[Assessing Multidose Vaccine Dropout in Cambodia](projects_multidose.qmd)".
+
+<br>
+
+![](/images/spatialvax_bdcpo.png)
+
+<br>
+
+Model fit follows similar rural-urban patterns. The highest value CPOs are clustered around urban centers in Cambodia, specifically the capital Phnom Penh in the southeast. CPO values are much lower for clusters in the rural zones of the country, indicating reduced model fit due to data sparsity in these areas.
+
+Although spatial models were effective in estimating immunization coverage for vaccine schedules and birth doses in urban areas, extending efforts across an entire country with population sparsity like Cambodia hinges on increasing sampling coverage. Increasing data density will increase CPO values and improve fine-scale estimation, informing future vaccine delivery efforts.
+
+<br>
+
+### Packages Used
+
+- `tidyverse`, `haven`, `geodata`, `bestglm`, `ggplot2`, `terra`, `leaflet`, `fmesher`, `INLA`, `geoR`, and many more.

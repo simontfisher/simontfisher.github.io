@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-11-17">
-<meta name="description" content="Geostatistical modeling to explore the migration and immunization interplay.">
+<meta name="description" content="An excerpt of my Bachelor of Philosophy thesis; combining spatial data to estimate travel time to hospitals, clinics, and pharmacies using the World Health Organization’s AccessMod software.">
 
-<title>Spatial Vaccine Coverage Estimation – Simon T. Fisher</title>
+<title>Modeling Travel Time to Health Facilities in Cambodia – Simon T. Fisher</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -77,6 +77,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -127,8 +156,10 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#packages-used" id="toc-packages-used" class="nav-link" data-scroll-target="#packages-used">Packages Used</a></li>
   </ul>
 </nav>
     </div>
@@ -137,17 +168,18 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Spatial Vaccine Coverage Estimation</h1>
+<h1 class="title">Modeling Travel Time to Health Facilities in Cambodia</h1>
   <div class="quarto-categories">
     <div class="quarto-category">R</div>
     <div class="quarto-category">Global Health</div>
-    <div class="quarto-category">Immunization</div>
+    <div class="quarto-category">Biostatistics</div>
+    <div class="quarto-category">Spatial Analysis</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    Geostatistical modeling to explore the migration and immunization interplay.
+    An excerpt of my Bachelor of Philosophy thesis; combining spatial data to estimate travel time to hospitals, clinics, and pharmacies using the World Health Organization’s AccessMod software.
   </div>
 </div>
 
@@ -172,15 +204,53 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level3">
 <h3 class="anchored" data-anchor-id="overview">Overview</h3>
-<p>…</p>
+<p>Effective spatial modeling of public health data hinges on the use of travel time to health facilities as a primary covariate. In my thesis research, I modeled travel time to facilities in Cambodia using the World Health Organization’s AccessMod software, combining geostatistical methods with environmental data to generate fine-scale travel maps. Further including contextual travel scenario data can enhance the quality of these estimates, pulling together additional data sources. Travel time to the nearest health facility can then act as a primary predictor of health care coverage, measure remoteness in a country, and account for rural-urban stratification bias.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Objective:</strong> Combine geospatial and mobility data in WHO AccessMod software to generate fine scale estimates of patient travel time in Cambodia.</p>
+</div>
+</div>
+</div>
+<p><br></p>
+</section>
+<section id="data-sources" class="level3">
+<h3 class="anchored" data-anchor-id="data-sources">Data Sources</h3>
+<ul>
+<li><p>Travel time to the nearest hospital was primarily used in my analysis to account for rural-urban stratification bias induced by the main demographic data used for my research.</p></li>
+<li><p>Estimates were built on a 2023 digital elevation model sources from OpenDevelopment, which displays a three-dimensional representation of Cambodia’s topography. Global land cover was obtained from the same source.</p></li>
+<li><p>Roads, waterways, and healthcare facilities were sourced from the Humanitarian Data Exchange portal using the <code>inAccessMod</code> package.</p></li>
+<li><p>A travel scenario table was compiled from data from a Cambodian <a href="https://iris.who.int/server/api/core/bitstreams/7563232f-efc1-452d-aea0-37bf1b876d9e/content">WHO</a> study and countries with similar urban infrastructure through OpenStreetMap.</p></li>
+</ul>
 <p><br></p>
 </section>
 <section id="methods" class="level3">
 <h3 class="anchored" data-anchor-id="methods">Methods</h3>
+<p>AccessMod v. 5.6.0 was used to stack together my geospatial variables on a coordinate system. I collapsed together 20 classifications for land cover into five walking speeds and 23 road classifications into one walking speed and four motorized vehicle speeds. I additionally utilized bodies of water as barriers to account for the large lake in the center of Cambodia. Walking speed was corrected with Tobler’s formula, which adjusts speed by accounting for slope.</p>
+<p><span class="math display">\[V=V_f \times e^{-3.5 | (S+0.05)}\]</span></p>
+<p><strong>Tobler’s formula:</strong> <span class="math inline">\(V\)</span> is the corrected speed (km/h), <span class="math inline">\(V_f\)</span> is the walking speed on a flat surface, and <span class="math inline">\(S\)</span> is the slope (hundredth of percent).</p>
+<p>I included 142 hospitals, 312 clinics or independent doctors, and 667 pharmacists in my analysis; dental offices were excluded.</p>
 <p><br></p>
 </section>
 <section id="results" class="level3">
 <h3 class="anchored" data-anchor-id="results">Results</h3>
+<p><img src="../images/traveltime_hf.jpg" class="img-fluid"></p>
+<p><br></p>
+<p>The baseline health facilities data highlighted notable rural-urban disparities within Cambodian health care coverage. Health facilities were clustered around the capital Phnom Penh along with Siem Reap, and limited access in the southwest and far northeastern regions of the country. Hospitals were primarily concentrated around these two large cities, with clinics, independent doctors, and pharmacies filling coverage gaps around Tonlé Sap and across southeast Cambodia. Rural areas in the southwest and far northeast exhibited limited healthcare access, especially regarding hospitals. Health posts were not explicitly included in the dataset and make up a substantial portion of coverage in these rural areas, which may explain the low presence of health facilities.</p>
+<p><br></p>
+<p><img src="../images/traveltime_time.jpg" class="img-fluid"></p>
+<p><br></p>
+<p>Scattered health facility data impacted the estimated travel times to health facilities, with pockets in northeastern and southwestern Cambodia where time is not modeled and is assumed to be over 120 minutes to the nearest facility. Applying AccessMod methods highlighted continuous access and coverage around major cities in Cambodia, but additionally identified data coverage gaps critical to improving spatial modeling efforts. The use of volunteer-reported data through the HDX portal may have impacted the accuracy of travel time modeling, with urban areas identifying more health facilities. The health facility data additionally does not specifically report if locations are public health facilities or health posts, so the number of facilities is likely underestimated. Despite data limitations, travel time emerged as a consistently statistically significant predictor in geospatial modeling.</p>
+<p><br></p>
+</section>
+<section id="packages-used" class="level3">
+<h3 class="anchored" data-anchor-id="packages-used">Packages Used</h3>
+<ul>
+<li><code>terra</code>, <code>dplyr</code>, <code>geodata</code>, <code>inAccessMod</code></li>
+</ul>
 
 
 </section>
