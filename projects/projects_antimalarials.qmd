@@ -2,7 +2,7 @@
 title: "Antimalarial Safety in Ghanaian Pregnant Women"
 description: "A machine learning project exploring various methods to examine the safety of antimalarial dosing due to anemia risk."
 date: "2026-04-19"
-categories: [R, Global Health, Biostatistics]
+categories: [R, Clinical Research, Global Health, Biostatistics]
 image: ../images/antimalarials_cover.jpg
 ---
 
