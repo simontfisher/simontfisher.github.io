@@ -157,6 +157,7 @@ window.Quarto = {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
+  <li><a href="#vaccination-schedules" id="toc-vaccination-schedules" class="nav-link" data-scroll-target="#vaccination-schedules">Vaccination Schedules</a></li>
   <li><a href="#statistical-methodology" id="toc-statistical-methodology" class="nav-link" data-scroll-target="#statistical-methodology">Statistical Methodology</a></li>
   <li><a href="#model-checking" id="toc-model-checking" class="nav-link" data-scroll-target="#model-checking">Model Checking</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
@@ -205,7 +206,9 @@ window.Quarto = {
 
 <section id="overview" class="level3">
 <h3 class="anchored" data-anchor-id="overview">Overview</h3>
-<p>Estimates of global vaccination levels highlight 21st century progress towards improving universal coverage, but these national metrics mask subnational gaps in access and coverage. These access disparities are associated with both geographic healthcare divides between rural and urban areas and the internal migration process, as populations of primarily young women travel from rural towns to densely populated communities around city outskirts. Spatial modeling can be used to generate fine-scale immunization coverage estimates to improve program planning and vaccine rollout to underserved communities. Both these divides and migration have been noted as key drivers in limiting vaccine access, especially for children, but methods have not integrated migration as a spatial predictor to understand its relationship with coverage. Throughout my thesis research, I built Bayesian geostatistical models to estimate immunization coverage in Cambodia, which exhibits the patterns necessary to explore the interplay between migration and vaccination access.</p>
+<p>Estimates of global vaccination levels highlight 21st century progress towards improving universal coverage, but these national metrics mask subnational gaps in access and coverage. These access disparities are associated with both geographic healthcare divides between rural and urban areas and the internal migration process, as populations of primarily young women travel from rural towns to densely populated communities around city outskirts.</p>
+<p>Spatial modeling can be used to generate fine-scale immunization coverage estimates to improve program planning and vaccine rollout to underserved communities. Both these divides and migration have been noted as key drivers in limiting vaccine access, especially for children, but methods have not integrated migration as a spatial predictor to understand its relationship with coverage.</p>
+<p>Throughout my thesis research, I built Bayesian geostatistical models to estimate immunization coverage in Cambodia, which exhibits the patterns necessary to explore the interplay between migration and vaccination access.</p>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -234,28 +237,58 @@ window.Quarto = {
 </ul>
 <p><br></p>
 </section>
+<section id="vaccination-schedules" class="level3">
+<h3 class="anchored" data-anchor-id="vaccination-schedules">Vaccination Schedules</h3>
+<p>In 2025, Cambodia utilized an immunization schedule including birth doses for BCG and HepB, three doses for the pentavalent vaccine, PCV, OPV, and MR, followed by sole doses for IPV, JE, and HPV.</p>
+<p><img src="../images/spatialvax_schedule.png" class="img-fluid"></p>
+<p>My analysis used 2022 data and appropriately used a 2021 immunization schedule. A child was uniquely classified as fully vaccinated according to both a basic antigens and national schedule standard:</p>
+<ul>
+<li><p><strong>Basic Antigens:</strong> received one dose of BCG, three doses of either OPV/IPV, three doses of a DPT-containing vaccine, and one dose of MR between 12-35 months.</p></li>
+<li><p><strong>National Schedule:</strong> received one dose of BCG, HepB at birth, and IPV, along with all three doses of OPV, DPT-HepB-Hib, and PCV. The first MR dose is required for children aged 12-35 months while two doses are required for those aged 24-35 months.</p></li>
+</ul>
+<p><br></p>
+</section>
 <section id="statistical-methodology" class="level3">
 <h3 class="anchored" data-anchor-id="statistical-methodology">Statistical Methodology</h3>
-<p>Hierarchical Bayesian geostatistical models were applied to model the proportion of unvaccinated children ages 12-35 months across Cambodia. The same modeling strategy was used to model population size, recent migration, and vaccine coverage, with the latter broken down by dosing schedule and antigen. Each outcome was modeled assuming a binomial distribution where the number of positive results <span class="math inline">\(Y_i\)</span> out of <span class="math inline">\(N_i\)</span> people sampled is conditional on the true probability <span class="math inline">\(P(x_i)\)</span> at location <span class="math inline">\(x_i, i=1,...,n:\)</span></p>
+<p>Hierarchical Bayesian geostatistical models were applied to model the proportion of unvaccinated children ages 12-35 months across Cambodia. The same modeling strategy was used to model population size, recent migration, and vaccine coverage, with the latter broken down by dosing schedule and antigen.</p>
+<p>Each outcome was modeled assuming a binomial distribution where the number of positive results <span class="math inline">\(Y_i\)</span> out of <span class="math inline">\(N_i\)</span> people sampled is conditional on the true probability <span class="math inline">\(P(x_i)\)</span> at location <span class="math inline">\(x_i, i=1,...,n:\)</span></p>
 <p><span class="math display">\[Y_i|P(x_i)\sim Binomial(N_i, P(x_i))\]</span></p>
 <p>The logistic model used for ultimately predicting coverage included all covariates of interest and a spatial random effect that accounts for the spatial correlation between clusters. This spatial random effect is assumed to follow a Gaussian process with mean 0 and a Matérn covariance function.</p>
 <p>This spatial field was approximated using the Stochastic Partial Differential Equation (SPDE) approach and the construction of a fine triangulated spatial mesh. This mesh was used to project data to the locations where predictions were required, including locations unsampled in the DHS survey.</p>
-<p><span class="math display">\[logit(P(x_i))=\beta_0+\beta_1(elev.)+\beta_2(temp.)+\beta_3(veg.)+\beta_4(mig.)+\beta_5(trav.)+S(x_i)\]</span></p>
+<p><span class="math display">\[logit(P(x_i))=\beta_0+\beta_1x_1+...+\beta_kx_k+S(x_i)\]</span></p>
 <p>Penalized complexity priors were specified for the spatial scale and standard deviation to handle the Bayesian component, favoring smaller spatial variation and larger spatial ranges unless the data supported a more complex structure. Posterior distributions were used to obtain predictions for each outcome.</p>
 <p><br></p>
 </section>
 <section id="model-checking" class="level3">
 <h3 class="anchored" data-anchor-id="model-checking">Model Checking</h3>
-<p>Model fit assessment was primarily done using weighted Pearson correlations between observed and predicted proportions and conditional predictive ordinates (CPO). Pearson correlations were weighted by cluster size to reduce the influence of small clusters on inflating cluster-level proportions. The CPO is a leave-one-out measure of fit, defined as the posterior probability of each observation given the model fitted to all other observations, excluding the data point of interest. Better fit models will prevent larger values at the cluster level.</p>
+<p>Model fit assessment was primarily done using weighted Pearson correlations between observed and predicted proportions and conditional predictive ordinates (CPO). Pearson correlations were weighted by cluster size to reduce the influence of small clusters on inflating cluster-level proportions.</p>
+<p>The CPO is a leave-one-out measure of fit, defined as the posterior probability of each observation given the model fitted to all other observations, excluding the data point of interest. Better fit models will prevent larger values at the cluster level.</p>
 <p><span class="math display">\[CPO_i=\pi(y_i|y_{-i})\]</span></p>
 </section>
 <section id="results" class="level3">
 <h3 class="anchored" data-anchor-id="results">Results</h3>
+<p><img src="../images/spatialvax_full.png" class="img-fluid"></p>
+<p><br></p>
+<p>Across the modeled estimates for basic antigens and the national schedule, clear rural-urban disparities emerge. When examining proportions, rural areas in light green and yellow emerge as the areas of greatest risk for having undervaccinated populations. This is likely tied to limited health service access in these parts of the country.</p>
+<p>However, these are not the only at-risk communities in Cambodia. When examining counts, population sparsity in Cambodia constructs a more unique and actionable insight: communities with the most undervaccinated children are instead around cities due to uneven population density across the country. Vaccine delivery may be viewed with a triaging approach, with urban communities receiving services first due to the larger size of the populations at risk.</p>
+<p>These patterns hold consistent across both schedules, although underimmunization proportions are significantly higher when applying the national schedule standard.</p>
+<p><br></p>
+<p><img src="../images/spatialvax_bd.png" class="img-fluid"></p>
+<p><br></p>
+<p>The same patterns re-emerge when examining birth doses, although the proportions and communities undervaccinated are noticeably smaller. Though estimated coverage proportions for BCG and birth HepB doses identified areas of concern around northeast and southwest Cambodia, accounting for population sparseness better captures under vaccination in these areas.</p>
+<p>Count estimates for BCG and birth HepB doses were lowest and the most spatially invariant, with no distinct coverage divides between urban and rural regions. This is indicative of effective birth dose administration across the country, likely due to the high national rate of facility-based child delivery at 96.5% in 2021 and wide provision of vaccines as part of post-natal healthcare.</p>
+<p>Similar rural-urban disparities were observed across the multidose immunization series for DPT-HepB-Hib, OPV, and PCV. An examination of results and assessment of model fit is described in detail in my other project, “<a href="../projects/projects_multidose.html">Assessing Multidose Vaccine Dropout in Cambodia</a>”.</p>
+<p><br></p>
+<p><img src="../images/spatialvax_bdcpo.png" class="img-fluid"></p>
+<p><br></p>
+<p>Model fit follows similar rural-urban patterns. The highest value CPOs are clustered around urban centers in Cambodia, specifically the capital Phnom Penh in the southeast. CPO values are much lower for clusters in the rural zones of the country, indicating reduced model fit due to data sparsity in these areas.</p>
+<p>Although spatial models were effective in estimating immunization coverage for vaccine schedules and birth doses in urban areas, extending efforts across an entire country with population sparsity like Cambodia hinges on increasing sampling coverage. Increasing data density will increase CPO values and improve fine-scale estimation, informing future vaccine delivery efforts.</p>
+<p><br></p>
 </section>
 <section id="packages-used" class="level3">
 <h3 class="anchored" data-anchor-id="packages-used">Packages Used</h3>
 <ul>
-<li><code>tidyverse</code>, <code>haven</code>, <code>geodata</code>, <code>bestglm</code></li>
+<li><code>tidyverse</code>, <code>haven</code>, <code>geodata</code>, <code>bestglm</code>, <code>ggplot2</code>, <code>terra</code>, <code>leaflet</code>, <code>fmesher</code>, <code>INLA</code>, <code>geoR</code>, and many more.</li>
 </ul>
 
 
@@ -335,7 +368,7 @@ window.Quarto = {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/simontfisher\.github\.io\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
