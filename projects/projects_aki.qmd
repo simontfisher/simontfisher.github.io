@@ -3,7 +3,7 @@ title: "Identifying Treatment Heterogeneity and Subgroups in Acute Kidney Injury
 description: "Materials from my biostatistics internship with Yale School of Public Health applying causal inference methods to the ELAIA-1 kidney trial."
 date: "2026-07-24"
 categories: [R, Clinical Research, Biostatistics]
-image: ../images/aki_yale.jpeg
+image: ../images/aki_cover.jpeg
 ---
 
 ### Overview
@@ -27,10 +27,6 @@ Acute kidney injury (AKI) affects \~15% of hospital patients but goes widely und
 <br>
 
 ### Results & Future Directions
-
-<iframe src="../images/yalebdsy_causalaki.pdf" width="100%" height="600px" style="border:none;">
-
-</iframe>
 
 The AKI alert **did not significantly** impact patient outcomes, although causal methods did identify **potential temporal** and **hospital-based** treatment effects.
 

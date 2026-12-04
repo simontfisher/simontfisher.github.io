@@ -1,0 +1,47 @@
+---
+title: "Modeling Travel Time to Health Facilities in Cambodia"
+description: "An excerpt of my Bachelor of Philosophy thesis; combining spatial data to estimate travel time to hospitals, clinics, and pharmacies using the World Health Organization's AccessMod software."
+date: "2026-11-17"
+categories: [R, Global Health, Biostatistics, Spatial Analysis]
+image: ../images/traveltime_cover.png
+---
+
+### Overview
+
+Effective spatial modeling of public health data hinges on the use of travel time to health facilities as a primary covariate. In my thesis research, I modeled travel time to facilities in Cambodia using the World Health Organization's AccessMod software, combining geostatistical methods with environmental data to generate fine-scale travel maps. Further including contextual travel scenario data can enhance the quality of these estimates, pulling together additional data sources. Travel time to the nearest health facility can then act as a primary predictor of health care coverage, measure remoteness in a country, and account for rural-urban stratification bias.
+
+::: {.callout-note appearance="simple"}
+**Objective:** Combine geospatial and mobility data in WHO AccessMod software to generate fine scale estimates of patient travel time in Cambodia.
+:::
+
+<br>
+
+### Data Sources
+
+- Travel time to the nearest hospital was primarily used in my analysis to account for rural-urban stratification bias induced by the main demographic data used for my research.
+
+- Estimates were built on a 2023 digital elevation model sources from OpenDevelopment, which displays a three-dimensional representation of Cambodia's topography. Global land cover was obtained from the same source.
+
+- Roads, waterways, and healthcare facilities were sourced from the Humanitarian Data Exchange portal using the `inAccessMod` package.
+
+- A travel scenario table was compiled from data from a Cambodian [WHO](https://iris.who.int/server/api/core/bitstreams/7563232f-efc1-452d-aea0-37bf1b876d9e/content) study and countries with similar urban infrastructure through OpenStreetMap.
+
+<br>
+
+### Methods
+
+AccessMod v. 5.6.0 was used to stack together my geospatial variables on a coordinate system. I collapsed together 20 classifications for land cover into five walking speeds and 23 road classifications into one walking speed and four motorized vehicle speeds. I additionally utilized bodies of water as barriers to account for the large lake in the center of Cambodia. Walking speed was corrected with Tobler's formula, which adjusts speed by accounting for slope.
+
+$$V=V_f \times e^{-3.5 | (S+0.05)}$$
+
+**Tobler's formula:** $V$ is the corrected speed (km/h), $V_f$ is the walking speed on a flat surface, and $S$ is the slope (hundredth of percent).
+
+<br>
+
+### Results
+
+Health facility map
+
+Travel time map
+
+- `terra`, `dplyr`, `geodata`, `inAccessMod`

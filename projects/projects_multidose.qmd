@@ -8,7 +8,11 @@ image: ../images/multidose_cover.jpeg
 
 ### Overview
 
-...
+The relationship between immunization and migration has
+
+::: {.callout-note appearance="simple"}
+**Objective:** Assess vaccine dropout for multidose immunization series among migrant and non-migrant children in Cambodia while examining spatial model fitting ability.
+:::
 
 <br>
 
@@ -17,3 +21,5 @@ image: ../images/multidose_cover.jpeg
 <br>
 
 ### Results
+
+- `tidyverse`, `ggplot2`, `terra`, `leaflet`, `geoR`, `INLA`, `fmesher`

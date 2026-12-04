@@ -8,7 +8,11 @@ image: ../images/spatialvax_cover.jpeg
 
 ### Overview
 
-...
+Acute kidney injury (AKI) affects \~15% of hospital patients but goes widely undocumented due to its lack of clear symptoms. As part of a collaborative research internship between Yale School of Public Health and Yale School of Medicine's [ELAIA-1](https://pubmed.ncbi.nlm.nih.gov/33461986/) clinical trial, I applied causal inference methods to investigate potential heterogenous treatment effects associated with a medical alert used to prompt AKI treatment and reduce AKI morbidity and mortality. We focused on examining temporal variance and hospital subgroups using Bayesian Additive Regression Trees and Classification and Regression Trees.
+
+::: {.callout-note appearance="simple"}
+**Objective:** Apply spatial modeling methods to predict fine-scale vaccination coverage estimates among children aged 12-35 months in Cambodia.
+:::
 
 <br>
 
