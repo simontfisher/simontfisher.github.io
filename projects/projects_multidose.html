@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-9f74dab1d7260e5c009d55aa915c7361.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bdeaf29ae24a20bac1b5b5ae61fcf306.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-1431a19f395dc2e42c02aca0b2793a86.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,6 +77,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -126,7 +155,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#under-construction" id="toc-under-construction" class="nav-link active" data-scroll-target="#under-construction">Under Construction 🚧</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
+  <li><a href="#statistical-methodology" id="toc-statistical-methodology" class="nav-link" data-scroll-target="#statistical-methodology">Statistical Methodology</a></li>
+  <li><a href="#model-checking" id="toc-model-checking" class="nav-link" data-scroll-target="#model-checking">Model Checking</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#packages-used" id="toc-packages-used" class="nav-link" data-scroll-target="#packages-used">Packages Used</a></li>
   </ul>
 </nav>
     </div>
@@ -169,8 +203,71 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="under-construction" class="level3">
-<h3 class="anchored" data-anchor-id="under-construction">Under Construction 🚧</h3>
+<section id="overview" class="level3">
+<h3 class="anchored" data-anchor-id="overview">Overview</h3>
+<p>Vaccine dropout in pediatric populations remains a persistent problem throughout low- and middle-income countries, driven by inconsistent access to care and child migration. In my thesis research, I assessed multidose immunization coverage and dropout by fitting individual spatial models to each dose in the series for the pentavalent, oral and inactivated polio, pneumococcal conjugate, and measles-rubella vaccines. Assessing individual models and comparing successive doses allowed me to examine the use of spatial models in estimating coverage for single versus multidose series.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Objective:</strong> Apply individual geostatistical models to vaccine series doses to estimate decreasing immunization coverage, and compare the use of spatial models to examining single versus multiple dose series.</p>
+</div>
+</div>
+</div>
+<p><br></p>
+</section>
+<section id="data-sources" class="level3">
+<h3 class="anchored" data-anchor-id="data-sources">Data Sources</h3>
+<ul>
+<li><p>National survey data was obtained from the most recent geolocated Cambodian Demographic Health Survey (2021-2022). After filtering out children who were not in the defined age range of 12-35 months, deceased, or had unknown migration status, 3,142 children were analyzed across 688 clusters.</p></li>
+<li><p>The same covariates described in my project <a href="../projects/projects_spatialvax.html">“Spatial Vaccine Coverage Estimation”</a> were reapplied.</p></li>
+<li><p>Proportion estimates of children aged 12-35 months modeled with the same Bayesian methods were used to construct population count maps, which provided counts of undervaccinated children at a district level.</p></li>
+</ul>
+<p><br></p>
+</section>
+<section id="statistical-methodology" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-methodology">Statistical Methodology</h3>
+<p>Hierarchical Bayesian geostatistical models were applied to model the proportion of unvaccinated children ages 12-35 months across Cambodia. The same modeling strategy was used to model population size, recent migration, and vaccine coverage, with the latter broken down by dosing schedule and antigen.</p>
+<p>Each outcome was modeled assuming a binomial distribution where the number of positive results <span class="math inline">\(Y_i\)</span> out of <span class="math inline">\(N_i\)</span> people sampled is conditional on the true probability <span class="math inline">\(P(x_i)\)</span> at location <span class="math inline">\(x_i, i=1,...,n:\)</span></p>
+<p><span class="math display">\[Y_i|P(x_i)\sim Binomial(N_i, P(x_i))\]</span></p>
+<p>The logistic model used for ultimately predicting coverage included all covariates of interest and a spatial random effect that accounts for the spatial correlation between clusters. This spatial random effect is assumed to follow a Gaussian process with mean 0 and a Matérn covariance function.</p>
+<p>This spatial field was approximated using the Stochastic Partial Differential Equation (SPDE) approach and the construction of a fine triangulated spatial mesh. This mesh was used to project data to the locations where predictions were required, including locations unsampled in the DHS survey.</p>
+<p><span class="math display">\[logit(P(x_i))=\beta_0+\beta_1x_1+...+\beta_kx_k+S(x_i)\]</span></p>
+<p>Penalized complexity priors were specified for the spatial scale and standard deviation to handle the Bayesian component, favoring smaller spatial variation and larger spatial ranges unless the data supported a more complex structure. Posterior distributions were used to obtain predictions for each outcome.</p>
+<p><br></p>
+</section>
+<section id="model-checking" class="level3">
+<h3 class="anchored" data-anchor-id="model-checking">Model Checking</h3>
+<p>Model fit assessment was primarily done using weighted Pearson correlations between observed and predicted proportions and conditional predictive ordinates (CPO). Pearson correlations were weighted by cluster size to reduce the influence of small clusters on inflating cluster-level proportions.</p>
+<p>The CPO is a leave-one-out measure of fit, defined as the posterior probability of each observation given the model fitted to all other observations, excluding the data point of interest. Better fit models will prevent larger values at the cluster level.</p>
+<p><span class="math display">\[CPO_i=\pi(y_i|y_{-i})\]</span></p>
+</section>
+<section id="results" class="level3">
+<h3 class="anchored" data-anchor-id="results">Results</h3>
+<p><br></p>
+<p><img src="../images/multidose_prop.png" class="img-fluid"></p>
+<p><br></p>
+<p>Across all multidose models, two unique patterns were observed. In urban, dark blue areas with low undercoverage, coverage consistently decreased across each successive dose in the series. This is logical and aligns with vaccine dropout patterns in low- and middle-income countries, with coverage decreasing as each child drops out.</p>
+<p>However, this pattern destabilized in rural, light green to yellow areas with high undercoverage patterns across the far east and west. The model struggles to handle sparse, further apart sample clustering, causing model patterns to become illogical between doses. Some areas flip between decreasing and increasing across doses, requiring the effectiveness of these models in examining multidose series to be further investigated. Coverage should only consistently decrease, as observed in rural areas. In those urban areas, estimates are more consistent and reliable due to the increased sampling coverage observed in those areas.</p>
+<p><br></p>
+<p><img src="../images/multidose_count.png" class="img-fluid"></p>
+<p><br></p>
+<p>The patterns seen in the proportion estimates restabilized when examining the more actionable count data. Counts of undervaccinated children consistently increased for each dose in the series, especially within peri-urban areas around the capital Phnom Penh. These larger populations may be tied to high rates of rural migration to these city outskirts, with mobile populations facing limited access to health services and poorer living conditions. Additionally, these informal communities may be excluded from disease surveillance efforts and may be missed by targeted immunization campaigns. These spatial patterns reemerged for the measles-rubella series, with areas around Phnom Penh having extremely high counts of children who have not completed both doses.</p>
+<p><br></p>
+<p><img src="../images/multidose_mr.png" class="img-fluid"></p>
+<p><br></p>
+<p><img src="../images/multidose_cpo.png" class="img-fluid"></p>
+<p>Reduced model fit in rural areas is again indicated by the CPO values, which are significantly higher in urban areas around the capital and Siem Reap in the northwest. Even in these areas with improved model fit, CPO value decreased across each successive dose in the series. Although spatial models were effective in identifying at-risk urban communities, producing similarly well-modeled estimates is more difficult.</p>
+<p>Overall, dropout is still observed as a persistent problem, tied to migration to urban areas and removal from health services. Although these spatial models did identify key communities who failed to complete dosing series, these statistical methods could be improved with increased sampling coverage. These modeled difficulties are distinct from single-metric antigens, as described in my project <a href="../projects/projects_spatialvax.html">“Spatial Vaccine Coverage Estimation”</a>.</p>
+<p><br></p>
+</section>
+<section id="packages-used" class="level3">
+<h3 class="anchored" data-anchor-id="packages-used">Packages Used</h3>
+<ul>
+<li><code>tidyverse</code>, <code>haven</code>, <code>geodata</code>, <code>bestglm</code>, <code>ggplot2</code>, <code>terra</code>, <code>leaflet</code>, <code>fmesher</code>, <code>INLA</code>, <code>geoR</code>, and many more.</li>
+</ul>
 
 
 </section>
