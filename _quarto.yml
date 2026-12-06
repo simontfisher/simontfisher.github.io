@@ -18,6 +18,6 @@ format:
     theme:
       - sandstone
       - custom.scss
-    linestretch: 1.0
+    linestretch: 1.25
     css: styles.css
     toc: true

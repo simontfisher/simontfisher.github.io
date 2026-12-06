@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-9f74dab1d7260e5c009d55aa915c7361.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bdeaf29ae24a20bac1b5b5ae61fcf306.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-1431a19f395dc2e42c02aca0b2793a86.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,6 +77,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -126,7 +155,14 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#under-construction" id="toc-under-construction" class="nav-link active" data-scroll-target="#under-construction">Under Construction 🚧</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
+  <li><a href="#classifying-migration" id="toc-classifying-migration" class="nav-link" data-scroll-target="#classifying-migration">Classifying Migration</a></li>
+  <li><a href="#statistical-methodology" id="toc-statistical-methodology" class="nav-link" data-scroll-target="#statistical-methodology">Statistical Methodology</a></li>
+  <li><a href="#model-checking" id="toc-model-checking" class="nav-link" data-scroll-target="#model-checking">Model Checking</a></li>
+  <li><a href="#individual-level-results" id="toc-individual-level-results" class="nav-link" data-scroll-target="#individual-level-results">Individual-Level Results</a></li>
+  <li><a href="#cluster-level-results" id="toc-cluster-level-results" class="nav-link" data-scroll-target="#cluster-level-results">Cluster-Level Results</a></li>
+  <li><a href="#packages-used" id="toc-packages-used" class="nav-link" data-scroll-target="#packages-used">Packages Used</a></li>
   </ul>
 </nav>
     </div>
@@ -169,8 +205,78 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="under-construction" class="level3">
-<h3 class="anchored" data-anchor-id="under-construction">Under Construction 🚧</h3>
+<section id="overview" class="level3">
+<h3 class="anchored" data-anchor-id="overview">Overview</h3>
+<p>Across low- and middle-income countries, migration has been noted as a key predictor of immunization coverage. Both international and internal comunities undergoing the migration process risk losing health documentation, are removed from existing social networks, and face reduced knowledge of available services. In Cambodia, this burden is felt primarily among young women moving from rural to urban zones, who often have reduced levels of health education. This effect trickles down to their children, with children of mothers who have low levels of immunization knowledge and who are recent migrants being high risk for being undervaccinated.</p>
+<p>While spatial modeling can be applied to estimate vaccination coverage and improve delivery, these efforts become more muddled when serving mobile communities. Despite the established relationship between mobility and immunization, migration has not been used as a spatial covariate in vaccine coverage modeling. In my thesis research, I aimed to estimate migration rates and evaluate it as a model covariate at both the individual and cluster level.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Objective:</strong> Estimate and utilize recent migration as a predictor of vaccination coverage in children 12-35 months in Cambodia.</p>
+</div>
+</div>
+</div>
+<p><br></p>
+</section>
+<section id="data-sources" class="level3">
+<h3 class="anchored" data-anchor-id="data-sources">Data Sources</h3>
+<ul>
+<li><p>National survey data was obtained from the most recent geolocated Cambodian Demographic Health Survey (2021-2022). After filtering out children who were not in the defined age range of 12-35 months, deceased, or had unknown migration status, 3,142 children were analyzed across 688 clusters.</p></li>
+<li><p>The same environmental covariates described in my project <a href="../projects/projects_spatialvax.html">“Spatial Vaccine Coverage Estimation”</a> were reapplied.</p></li>
+<li><p>Proportion estimates of children aged 12-35 months modeled with the same Bayesian methods were used to construct population count maps, which provided counts of undervaccinated children at a district level.</p></li>
+</ul>
+<p><br></p>
+</section>
+<section id="classifying-migration" class="level3">
+<h3 class="anchored" data-anchor-id="classifying-migration">Classifying Migration</h3>
+<p>To compute the proportion of children in each cluster considered a recent migrant, each child’s age was compared to their years living in their current residence. If a child was older than their years living in their current residence, they were considered a recent migrant with the assumption that they were born elsewhere. Notably, this may underestimate the impact of migration, as maternal mobility without children may still impact the health of children raised by each woman.</p>
+<p><br></p>
+</section>
+<section id="statistical-methodology" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-methodology">Statistical Methodology</h3>
+<p>Hierarchical Bayesian geostatistical models were applied to model the proportion of children considered a recent migrant, followed by unvaccinated children ages 12-35 months across Cambodia. Each outcome was modeled assuming a binomial distribution where the number of positive results <span class="math inline">\(Y_i\)</span> out of <span class="math inline">\(N_i\)</span> people sampled is conditional on the true probability <span class="math inline">\(P(x_i)\)</span> at location <span class="math inline">\(x_i, i=1,...,n:\)</span></p>
+<p><span class="math display">\[Y_i|P(x_i)\sim Binomial(N_i, P(x_i))\]</span></p>
+<p>The logistic model used for estimating migration proportions included all environmental covariates, followed by models fit to estimate vaccination proportions which used all selected covariates as described in <a href="../projects/projects_spatialvax.html">“Spatial Vaccine Coverage Estimation”</a>. A spatial random effect that accounts for the spatial correlation between clusters was also included. This spatial random effect is assumed to follow a Gaussian process with mean 0 and a Matérn covariance function.</p>
+<p><span class="math display">\[logit(P(x_i))=\beta_0+\beta_1elev_1+\beta_2temp_2+\beta_3veg_3+S(x_i)\]</span></p>
+<p>This spatial field was approximated using the Stochastic Partial Differential Equation (SPDE) approach and the construction of a fine triangulated spatial mesh. This mesh was used to project data to the locations where predictions were required, including locations unsampled in the DHS survey.</p>
+<p>Penalized complexity priors were specified for the spatial scale and standard deviation to handle the Bayesian component, favoring smaller spatial variation and larger spatial ranges unless the data supported a more complex structure. Posterior distributions were used to obtain predictions for each outcome.</p>
+<p>Additionally, Pearson’s <span class="math inline">\(\chi^2\)</span>-test was used to examine differences in vaccination coverage between children classified as migrants and non-migrants.</p>
+<p><br></p>
+</section>
+<section id="model-checking" class="level3">
+<h3 class="anchored" data-anchor-id="model-checking">Model Checking</h3>
+<p>Model fit assessment was primarily done using weighted Pearson correlations between observed and predicted proportions and conditional predictive ordinates (CPO). Pearson correlations were weighted by cluster size to reduce the influence of small clusters on inflating cluster-level proportions.</p>
+<p>The CPO is a leave-one-out measure of fit, defined as the posterior probability of each observation given the model fitted to all other observations, excluding the data point of interest. Better fit models will prevent larger values at the cluster level.</p>
+<p><span class="math display">\[CPO_i=\pi(y_i|y_{-i})\]</span></p>
+<p>To assess the impact of the migration covariate in improving model fit, CPOs were calculated for the models fit with and without the additional covariate. Differences were examined visually, and quantitative metrics were pulled from the model’s credible intervals to identify the significance of the covariate.</p>
+<p><br></p>
+</section>
+<section id="individual-level-results" class="level3">
+<h3 class="anchored" data-anchor-id="individual-level-results">Individual-Level Results</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/migrationcov_table.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="482"></p>
+</figure>
+</div>
+<p>Across all individual vaccination outcomes, weighted comparisons (using DHS survey weights) of immunization status were not significantly different between migrant and non-migrant groups. The only statistically significant difference was based on whether or not the child’s vaccination card was seen, with a smaller proportion of migrant children having shown a vaccination record. This is consistent with the literature, as mobile children have been noted to lose health records during the migration process.</p>
+<p><br></p>
+</section>
+<section id="cluster-level-results" class="level3">
+<h3 class="anchored" data-anchor-id="cluster-level-results">Cluster-Level Results</h3>
+<p><img src="../images/migrationcov_map.png" class="img-fluid"></p>
+<p>The recent migration covariate used for immunization prediction exhibited low proportions across much of the country, with predicted proportions ranging from 1.5 to 17.6%. The majority of the country exhibited low rates below 5%, with notable hotspots of higher recent migration proportions around southwest Cambodia and in the northwest. Recent migration peaked above 15% in centers around Phnom Penh and was between 7.5 to 12.5% in central regions of the country.</p>
+<p>The cluster-level migration covariate was not a statistically significant predictor for any model, with all 95% credible intervals being non-statistically significant. The exclusion of the migration covariate maintained nearly identical results regarding the significance of other variables. Mapped CPOs by cluster, following model estimates computed without the migration covariate, were visually indistinct from the cluster-level CPOs calculated with the additional variable.</p>
+<p>Although recent migration is associated with reduced vaccination in pediatric populations due to maternal migration, lack of access to health facilities, and missing immunization records, it was not a significant covariate in this study. Accounting for migration and further studying its role as a covariate may further elucidate the relationship between child mobility and pediatric healthcare access and uptake, but spatial modeling with this proxy migration covariate may not be the most effective way to do so. The lack of formal spatial data collection on migration makes this covariate difficult to use, but its use should continue to be further explored in future research with a non-proxy variable.</p>
+<p><br></p>
+</section>
+<section id="packages-used" class="level3">
+<h3 class="anchored" data-anchor-id="packages-used">Packages Used</h3>
+<ul>
+<li><code>tidyverse</code>, <code>haven</code>, <code>geodata</code>, <code>bestglm</code>, <code>ggplot2</code>, <code>terra</code>, <code>leaflet</code>, <code>fmesher</code>, <code>INLA</code>, <code>geoR</code>, and many more.</li>
+</ul>
 
 
 </section>

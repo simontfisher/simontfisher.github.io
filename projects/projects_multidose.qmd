@@ -6,4 +6,86 @@ categories: [R, Global Health, Biostatistics, Spatial Analysis]
 image: ../images/multidose_cover.jpeg
 ---
 
-### Under Construction 🚧
+### Overview
+
+Vaccine dropout in pediatric populations remains a persistent problem throughout low- and middle-income countries, driven by inconsistent access to care and child migration. In my thesis research, I assessed multidose immunization coverage and dropout by fitting individual spatial models to each dose in the series for the pentavalent, oral and inactivated polio, pneumococcal conjugate, and measles-rubella vaccines. Assessing individual models and comparing successive doses allowed me to examine the use of spatial models in estimating coverage for single versus multidose series.
+
+::: {.callout-note appearance="simple"}
+**Objective:** Apply individual geostatistical models to vaccine series doses to estimate decreasing immunization coverage, and compare the use of spatial models to examining single versus multiple dose series.
+:::
+
+<br>
+
+### Data Sources
+
+- National survey data was obtained from the most recent geolocated Cambodian Demographic Health Survey (2021-2022). After filtering out children who were not in the defined age range of 12-35 months, deceased, or had unknown migration status, 3,142 children were analyzed across 688 clusters.
+
+- The same covariates described in my project ["Spatial Vaccine Coverage Estimation"](projects_spatialvax.qmd) were reapplied.
+
+- Proportion estimates of children aged 12-35 months modeled with the same Bayesian methods were used to construct population count maps, which provided counts of undervaccinated children at a district level.
+
+<br>
+
+### Statistical Methodology
+
+Hierarchical Bayesian geostatistical models were applied to model the proportion of unvaccinated children ages 12-35 months across Cambodia. The same modeling strategy was used to model population size, recent migration, and vaccine coverage, with the latter broken down by dosing schedule and antigen.
+
+Each outcome was modeled assuming a binomial distribution where the number of positive results $Y_i$ out of $N_i$ people sampled is conditional on the true probability $P(x_i)$ at location $x_i, i=1,...,n:$
+
+$$Y_i|P(x_i)\sim Binomial(N_i, P(x_i))$$
+
+The logistic model used for ultimately predicting coverage included all covariates of interest and a spatial random effect that accounts for the spatial correlation between clusters. This spatial random effect is assumed to follow a Gaussian process with mean 0 and a Matérn covariance function.
+
+This spatial field was approximated using the Stochastic Partial Differential Equation (SPDE) approach and the construction of a fine triangulated spatial mesh. This mesh was used to project data to the locations where predictions were required, including locations unsampled in the DHS survey.
+
+$$logit(P(x_i))=\beta_0+\beta_1x_1+...+\beta_kx_k+S(x_i)$$
+
+Penalized complexity priors were specified for the spatial scale and standard deviation to handle the Bayesian component, favoring smaller spatial variation and larger spatial ranges unless the data supported a more complex structure. Posterior distributions were used to obtain predictions for each outcome.
+
+<br>
+
+### Model Checking
+
+Model fit assessment was primarily done using weighted Pearson correlations between observed and predicted proportions and conditional predictive ordinates (CPO). Pearson correlations were weighted by cluster size to reduce the influence of small clusters on inflating cluster-level proportions.
+
+The CPO is a leave-one-out measure of fit, defined as the posterior probability of each observation given the model fitted to all other observations, excluding the data point of interest. Better fit models will prevent larger values at the cluster level.
+
+$$CPO_i=\pi(y_i|y_{-i})$$
+
+### Results
+
+<br>
+
+![](/images/multidose_prop.png)
+
+<br>
+
+Across all multidose models, two unique patterns were observed. In urban, dark blue areas with low undercoverage, coverage consistently decreased across each successive dose in the series. This is logical and aligns with vaccine dropout patterns in low- and middle-income countries, with coverage decreasing as each child drops out.
+
+However, this pattern destabilized in rural, light green to yellow areas with high undercoverage patterns across the far east and west. The model struggles to handle sparse, further apart sample clustering, causing model patterns to become illogical between doses. Some areas flip between decreasing and increasing across doses, requiring the effectiveness of these models in examining multidose series to be further investigated. Coverage should only consistently decrease, as observed in rural areas. In those urban areas, estimates are more consistent and reliable due to the increased sampling coverage observed in those areas.
+
+<br>
+
+![](/images/multidose_count.png)
+
+<br>
+
+The patterns seen in the proportion estimates restabilized when examining the more actionable count data. Counts of undervaccinated children consistently increased for each dose in the series, especially within peri-urban areas around the capital Phnom Penh. These larger populations may be tied to high rates of rural migration to these city outskirts, with mobile populations facing limited access to health services and poorer living conditions. Additionally, these informal communities may be excluded from disease surveillance efforts and may be missed by targeted immunization campaigns. These spatial patterns reemerged for the measles-rubella series, with areas around Phnom Penh having extremely high counts of children who have not completed both doses.
+
+<br>
+
+![](/images/multidose_mr.png)
+
+<br>
+
+![](/images/multidose_cpo.png)
+
+Reduced model fit in rural areas is again indicated by the CPO values, which are significantly higher in urban areas around the capital and Siem Reap in the northwest. Even in these areas with improved model fit, CPO value decreased across each successive dose in the series. Although spatial models were effective in identifying at-risk urban communities, producing similarly well-modeled estimates is more difficult.
+
+Overall, dropout is still observed as a persistent problem, tied to migration to urban areas and removal from health services. Although these spatial models did identify key communities who failed to complete dosing series, these statistical methods could be improved with increased sampling coverage. These modeled difficulties are distinct from single-metric antigens, as described in my project ["Spatial Vaccine Coverage Estimation"](projects_spatialvax.qmd).
+
+<br>
+
+### Packages Used
+
+- `tidyverse`, `haven`, `geodata`, `bestglm`, `ggplot2`, `terra`, `leaflet`, `fmesher`, `INLA`, `geoR`, and many more.
