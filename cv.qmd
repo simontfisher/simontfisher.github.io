@@ -23,7 +23,7 @@ toc-location: left
 
 - ***Minors**: Applied Statistics, Economics, and Global Policy; Global Health certificate*
 
-- ***Honors Thesis:** “Zero Doses Left Behind: Geostatistical Estimation of Pediatric Undervaccination in Cambodia”*
+- ***Honors Thesis:** “Zero Doses Left Behind: Geostatistically estimating pediatric undervaccination in Cambodia”*
 
 - ***Relevant Coursework:** Data Modeling for Biostatistics, Machine Learning for Biostatistics, Foundations of Epidemiology, Applied Sampling, Methods & Practice for Clinical Trials, Time Series Analysis, Health Economics*
 
@@ -170,6 +170,12 @@ toc-location: left
 - Researched interactions between antibiotic-resistant bacteria and bacteriophages for clinical applications.
 
 - Assisted in characterizing anti-phage defense systems in vancomycin-resistant Enterococcus faecium using PCR.
+
+<br>
+
+### Publications
+
+1.  Quan, N.K., **Fisher, S.T.** & Taylor-Robinson, A.W. Development as risk: infrastructure transitions drive dengue burden in Vietnam and other rapidly urbanizing nations. Infect Dis Poverty **15**, 122 (2026). https://doi.org/10.1186/s40249-026-01529-3
 
 <br>
 
